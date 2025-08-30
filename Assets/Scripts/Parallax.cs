@@ -1,0 +1,31 @@
+using UnityEngine;
+
+public class Parallax : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public int depth = 0;
+    Player player;
+    private void Awake()
+    {
+        player = GameObject.Find("Player").GetComponent<Player>();
+    }
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        float realVelocity = player.velocity.x / depth;
+        Vector2 pos = transform.position;
+
+        pos.x -= realVelocity*Time.fixedDeltaTime;
+        if (pos.x <= -35)
+        {
+            pos.x = 90; 
+        }
+
+        transform.position = pos;
+    }
+}
